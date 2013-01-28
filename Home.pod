@@ -1,8 +1,8 @@
-=head NAME
+=head1 NAME
 
 ActiveRecord::Simple
 
-=head VERSION
+=head1 VERSION
 
 0.21
 
