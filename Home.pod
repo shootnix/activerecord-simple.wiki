@@ -108,7 +108,7 @@ Set name of the primary key. This method is reqired to use in the child
 
     __PACKAGE__->table_name('persons');
 
-Set name of the table. This method is reqired to use in the child (your model)
+Set name of the table. This method is required to use in the child (your model)
 classes.
 
 =head2 relations
