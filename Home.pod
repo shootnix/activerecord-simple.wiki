@@ -1,7 +1,17 @@
-=head1 SYNOPSIS
+=head NAME
+
+ActiveRecord::Simple
+
+=head VERSION
+
+0.21
+
+=head1 DESCRIPTION
 
 ActiveRecord::Simple is a simple lightweight implementation of ActiveRecord
-pattern. It's fast, very simple and very ligth. And finally it's very easy to use:
+pattern. It's fast, very simple and very ligth.
+
+=head1 SYNOPSIS
 
     package MyModel:Person;
 
