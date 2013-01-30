@@ -27,6 +27,8 @@ Actually, code above - is a short version of that:
 
     say My::Class->find({ fkey => $foo->fkey })->fetch->some_field_of_my_class;
 
+But not exactly the same: the "find" method is calling only once. After the object found, it will be stored in your accessor, that you called, e.g., "relation_name".
+
 When you calling relation key as a method of your object, you just calling the "find" method of connected class. And thereafter you must use relations of type "one to many" like that:
 
     my @bars = $foo->bars->fetch();
