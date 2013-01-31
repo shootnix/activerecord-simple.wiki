@@ -1,7 +1,7 @@
 ActiveRecord::Simple documentation
 ==================================
 
-[Pod documentation](https://github.com/shootnix/activerecord-simple/wiki/Module-documentation-(pod))
+[Module pod documentation](https://github.com/shootnix/activerecord-simple/wiki/Module-documentation)
 -- For more information about the module.
 
 [About relationships](https://github.com/shootnix/activerecord-simple/wiki/About-Relationship)
