@@ -104,3 +104,57 @@ And then you can do:
     while ( my $artist = $label->artists->fetch ) {
         say $artist->name; # Mr. Freeman etc,
     }
+
+Many-to-many
+============
+
+More complicated connections has "artist" and "cd". One artist can have more than one cd, and one cd can have more than one artists. So we have a special table "artist_cd" that connects tables "artist" and "cd".
+As you can see, "artist" and "cd" doesn't have any foreign keys - it only "artist_cd" does.
+
+To make connections between tables "artist" and "cd" we have to create class ArtistCD.pm:
+
+    # ArtistCD.pm:
+    __PACKAGE__->relations({
+        artist => {
+            class => 'Artist',
+            type  => 'one',
+            key   => 'artist_id'
+        },
+        cd => {
+            class => 'CD',
+            type  => 'one',
+            key   => 'cd_id',
+        },
+    });
+
+"artist_cd" related each of the table: "artist" and "cd" by rule "one-to-one". Let's connect Artist.pm and CD.pm (through ArtistCD.pm):
+
+    # Artist.pm:
+    __PACKAGE__->relations({
+        albums => {
+            class => { ArtistCD => 'CD' },
+            type  => 'many',
+        }
+    });
+
+    # CD.pm
+    __PACKAGE__->relations({
+        artists => {
+            class => { 'ArtistCD' => 'Artist' },
+            type  => 'many',
+        },
+    });
+
+And now in your code:
+
+    my $artist = Artist->find({ name => 'Metallica' })->fetch;
+    while ( my $album = $artist->albums->fetch ) {
+        say $album->title;
+    }
+
+    my $album = Artist->find({ title => 'The Best of Reggae music' })->fetch;
+    while ( my $artist = $album->artists->fetch ) {
+        say $artist->name;
+    }
+
+That's it!
