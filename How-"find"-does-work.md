@@ -70,6 +70,13 @@ Just put into parameters of the method a value of the primary key and you'll get
     my $person = Person->find(1);
     say $person->name;
 
+Sorting
+-------
 
+All methods who needs the "fetch" can be use the special sorting methods "order_by", "asc", "desc".
+
+    my @cars = Car->find({ type => 'truck' })->order_by('color')->fetch();
+    # .. or
+    my @cars = Car->find({ type => 'truck' })->order_by('color', 'size')->asc->fetch();  
 
  
