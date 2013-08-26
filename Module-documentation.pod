@@ -4,7 +4,7 @@ ActiveRecord::Simple
 
 =head1 VERSION
 
-0.30
+0.33
 
 =head1 DESCRIPTION
 
@@ -68,7 +68,7 @@ That's it! Now you're ready to use your active-record class in the application:
 
 =head1 METHODS
 
-ActiveState::Simple provides a variety of techniques to make your work with
+ActiveRecord::Simple provides a variety of techniques to make your work with
 data little easier. It contains only a basic set of operations, such as
 search, create, update and delete data.
 
@@ -138,6 +138,18 @@ just keep this simple schema in youre mind:
     associated with this relationship. Allowed to use as many keys as you need:
 
     $package_instance->[relation key]->[any method from the related class];
+
+=head2 use_smart_saving
+
+This method provides two features:
+
+   1. Check the changes of object's data before saving in the database.
+      Won't save if data didn't change.
+
+   2. Automatic save on object destroy (You don't need use "save()" method
+      anymore).
+
+    __PACKAGE__->use_smart_saving;
 
 =head2 get_all
 
@@ -314,6 +326,12 @@ You can also specify how many objects you want to use:
 
     my @persons = MyModel::Person->find('id_person != ?', 1)->fetch(2);
     # fetching only 2 objects.
+
+=head1 TRACING QUERIES
+
+   use ACTIVE_RECORD_SIMPLE_TRACE=1 environment variable:
+
+   $ ACTIVE_RECORD_SIMPLE_TRACE=1 perl myscript.pl
 
 =head1 AUTHOR
 
