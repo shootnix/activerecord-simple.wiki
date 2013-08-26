@@ -4,7 +4,7 @@ ActiveRecord::Simple
 
 =head1 VERSION
 
-0.33
+0.35
 
 =head1 DESCRIPTION
 
