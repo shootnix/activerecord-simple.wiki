@@ -1,5 +1,6 @@
 The "find" method provides you search any data in your database. It supports a several ways to do it:
-- by the primary key (automatically fetched)
+- by empty parameters
+- by the primary key
 - by several primary keys
 - by parameters
 - by conditions
@@ -20,7 +21,7 @@ Of course, you may write something like this:
     my @persons = Person->find(...)->fetch();
 
 Find by parameters
--------------
+------------------
 
 Searching by parameters useful if you want to fetch from the database some records with values that you specify in parameters as a hashref:
 
@@ -37,6 +38,11 @@ By adding a new key-value in parameters, we add another statement with "=" opera
 is equal:
 
     select * from person where city = 'NY' and age = 21;
+
+Find by empty parameters
+------------------------
+
+If you will not define any parameter in method "find" it will return all records from the table.
 
 Find by condition
 -----------------
@@ -60,23 +66,25 @@ Just specify in the arrayref all primary keys of the records that you want to re
 
     my @persons = Person->find([1, 34, 21, 3, 2])->fetch();
 
-Find by primary key
--------------------
+Find by primary key (method "get")
+-------------------------
 
 NOTE: This method doesn't require method "fetch", you will immediately receive the object.   
 
 Just put into parameters of the method a value of the primary key and you'll get a new instance with all fields:
 
-    my $person = Person->find(1);
+    my $person = Person->get(1);
     say $person->name;
 
-Sorting
--------
+Sorting, limiting and offsetting
+--------------------------------
 
-All methods who needs the "fetch" can be use the special sorting methods "order_by", "asc", "desc".
+All methods that needs the "fetch" can be use the special sorting methods "order_by", "asc", "desc".
 
     my @cars = Car->find({ type => 'truck' })->order_by('color')->fetch();
     # .. or
     my @cars = Car->find({ type => 'truck' })->order_by('color', 'size')->asc->fetch();  
 
- 
+Also you can use "limit" and "offset" methods:
+
+    my @two_cars = Car->find()->limit(2)->offset(10)->fetch;
