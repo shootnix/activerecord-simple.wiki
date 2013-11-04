@@ -157,4 +157,19 @@ And now in your code:
         say $artist->name;
     }
 
+Change Relation Object
+======================
+
+Let's see on the $artist object:
+
+    say $artist->label->name; ### let it be 'EMI'
+
+The object $artist has a relation "label" - another object. Change object's relation object very simple:
+
+    $artist->label(Label->new({ name => 'Sony Music' })->save)->save;
+    # or
+    $artist->label(Label->find({ name => 'Sony Music' })->fetch)->save;
+
+One important thing is the relation object must be already in the database to link it with the "parent" object. You can create it from scratch or find it in the database.
+
 That's it!
