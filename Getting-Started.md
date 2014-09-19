@@ -55,4 +55,4 @@ You can search users:
     say for MyApp::Model::User->find('first_name = ?', 'Phill')->fetch;
     say for MyApp::Model::User->find({ name => 'Phill' })->fetch;
 
-You don't need anymore to use this basics. If you need more, ActiveRecord::Simple can do much more, just reed the docs and keep experimenting with your code.
+You don't need anymore to use this basics. If you need more, ActiveRecord::Simple can do much more, just read the docs and keep experimenting with your code.
