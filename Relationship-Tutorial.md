@@ -49,22 +49,10 @@ One-to-One
 Artist and rating have relation type "one-to-one": one artist can have only one rating range it the same time. And only one of the rating position can belong to only one artist. One-to-one. Here's how it can be configured:
 
     # Artist.pm:
-    __PACKAGE__->relations({ 
-        rating => {
-            class => 'Rating',
-            type  => 'one'
-            key   => 'artist_id'
-        }
-    });
+    __PACKAGE__->has_one(rating => 'Rating');
 
     # Rating.pm:
-    __PACKAGE__->relations({
-        artist => {
-            class => 'Artist',
-            type  => 'one',
-            key   => 'artist_id',
-        }
-    });
+    __PACKAGE__->belongs_to(artist => 'Artist');
 
 "artist_id" - it's a foreign key, that connects tables "artist" and "rating". 
 Now you can use the code:
@@ -78,22 +66,10 @@ One-to-many and many-to-one
 Let's take a look to another couple of tables: artist and label. An artist must have only one label, but one label cat have unlimited number of artists. This is connection "one-to-many" and "many-to-one". Configuration of this relationship:
 
     # Artist.pm:
-    __PACKAGE__->relations({
-        label => {
-            class => 'Label',
-            type  => 'one',
-            key   => 'label_id',
-        }
-    });
+    __PACKAGE__->belongs_to(label => 'Label');
 
     # Label.pm:
-    __PACKAGE__->relations({
-        artists => {
-            class => 'Artist',
-            type  => 'many',
-            key   => 'label_id'
-        }
-    });
+    __PACKAGE__->has_many(artists => 'Artist');
 
 And then you can do:
 
@@ -114,36 +90,16 @@ As you can see, "artist" and "cd" doesn't have any foreign keys - it only "artis
 To make connections between tables "artist" and "cd" we have to create class ArtistCD.pm:
 
     # ArtistCD.pm:
-    __PACKAGE__->relations({
-        artist => {
-            class => 'Artist',
-            type  => 'one',
-            key   => 'artist_id'
-        },
-        cd => {
-            class => 'CD',
-            type  => 'one',
-            key   => 'cd_id',
-        },
-    });
+    __PACKAGE__->belongs_to(artist => 'Artist');
+    __PACKAGE__->belongs_to(cd => 'CD');
 
 "artist_cd" related each of the table: "artist" and "cd" by rule "one-to-one". Let's connect Artist.pm and CD.pm (through ArtistCD.pm):
 
     # Artist.pm:
-    __PACKAGE__->relations({
-        albums => {
-            class => { ArtistCD => 'CD' },
-            type  => 'many',
-        }
-    });
+    __PACKAGE__->has_many(albums => { ArtistCD => 'CD' });
 
     # CD.pm
-    __PACKAGE__->relations({
-        artists => {
-            class => { 'ArtistCD' => 'Artist' },
-            type  => 'many',
-        },
-    });
+    __PACKAGE__->has_many(artists => { 'ArtistCD' => 'Artist' });
 
 And now in your code:
 
