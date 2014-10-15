@@ -8,13 +8,7 @@ Setup of relations
 
 It's very easy:
 
-    __PACKAGE__->relations({
-        relation_name => {
-            class => 'My::Class',
-            type  => 'one', # or many
-            foreign_key => 'fkey'
-        }
-    });
+    __PACKAGE__->belongs_to(relation_name => 'MyClass');
 
 And then, you can use this relation in your code:
 
