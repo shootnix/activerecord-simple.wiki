@@ -27,7 +27,7 @@ The profit is in using of your class in your future code.
 
 You can create and save users:
 
-    my $user = MyApp::Model::User->new({ first_name => 'Bob', last_name => 'Dylan' })->save();
+    my $user = MyApp::Model::User->new(first_name => 'Bob', last_name => 'Dylan')->save();
 
 You can read the user data:
 
