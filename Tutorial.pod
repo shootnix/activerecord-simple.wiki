@@ -191,17 +191,17 @@ So we have two commets. Let's see what methods of sampling, we can use:
 
     # first comment:
     @comments = Comments->find->order_by('id')->limit(1)->fetch; # or:
-    @comments = Comments->first->fetch;
+    @comments = Comments->find->first;
     ok $comments[0]->id, 1;
 
     # last comment:
     @comments = Comments->find->order_by('id')->desc->limit(1)->fetch; # or:
-    @comments = Comments->last->fetch;
+    @comments = Comments->find->last;
     ok $comments[0]->id, 2;
 
 What if we have to know only creation date of last comments? We have to use another one cool feature: method C<only>. It tells what fields we want to get:
 
-    my $last_comment = Comments->last->only('create_date')->fetch;
+    my $last_comment = Comments->find->only('create_date')->last;
     ok $last_comment->create_date;
     ok !$last_comment->comments_author;
 
